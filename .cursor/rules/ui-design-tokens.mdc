@@ -1,0 +1,13 @@
+---
+description: UI design tokens — shadcn radix-lyra preset with Outfit font
+globs: src/components/**
+alwaysApply: false
+---
+
+# Design Tokens
+
+- Use shadcn **radix-lyra** preset tokens: `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-primary`
+- Font: **Outfit** via `--font-sans` and `--font-heading` in `layout.tsx`
+- Avoid hardcoded `gray-*`, `emerald-*`, or hex colors in components
+- Compose UI from `src/components/ui/` (shadcn) — do not hand-roll button/card/input styles
+- Use `StatCard`, `EmptyState`, `LoadingCard` for consistent data UI

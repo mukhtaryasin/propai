@@ -1,0 +1,13 @@
+---
+description: PropPilot AI core standards — stack, disclaimers, build phases
+alwaysApply: true
+---
+
+# PropPilot AI Core
+
+- Stack: Next.js App Router, TypeScript, Tailwind, shadcn/ui, Supabase, OpenAI, Vercel
+- Australian property investment domain — use AUD, en-AU formatting
+- Build in phases: MVP first (auth, analyzer, AI reports, email), then maps/suburbs/portfolio
+- Every AI report UI and email must include the disclaimer from `src/lib/constants.ts`
+- Never present AI output as financial advice
+- One focused change set at a time — do not build Phase 2 features during MVP work

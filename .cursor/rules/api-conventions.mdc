@@ -1,0 +1,13 @@
+---
+description: API route conventions for PropPilot AI
+globs: src/app/api/**
+alwaysApply: false
+---
+
+# API Routes
+
+- Validate all inputs with Zod schemas from `@/lib/validations/schemas`
+- Require auth via `supabase.auth.getUser()` on protected routes
+- Return `{ error: string }` with appropriate HTTP status on failure
+- OpenAI, Resend, and service role keys are server-only
+- Add rate-limit placeholder via `@/lib/rate-limit` on AI routes

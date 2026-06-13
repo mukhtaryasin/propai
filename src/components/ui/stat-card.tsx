@@ -1,0 +1,38 @@
+import { LucideIcon } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
+type StatCardProps = {
+  title: string;
+  value: string;
+  description?: string;
+  icon?: LucideIcon;
+  className?: string;
+};
+
+export function StatCard({
+  title,
+  value,
+  description,
+  icon: Icon,
+  className,
+}: StatCardProps) {
+  return (
+    <Card className={cn("group", className)}>
+      <CardHeader className="flex flex-row items-center justify-between pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground">
+          {title}
+        </CardTitle>
+        {Icon && (
+          <Icon className="h-4 w-4 text-primary transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-6" />
+        )}
+      </CardHeader>
+      <CardContent>
+        <div className="text-2xl font-bold">{value}</div>
+        {description && (
+          <p className="text-xs text-muted-foreground mt-1">{description}</p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

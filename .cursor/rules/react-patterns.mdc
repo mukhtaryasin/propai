@@ -1,0 +1,13 @@
+---
+description: React component patterns for PropPilot AI
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# React Patterns
+
+- Use functional components and TypeScript
+- Extract reusable logic into custom hooks when shared across pages
+- Compose UI from shadcn-style components in `src/components/ui/`
+- Colocate feature components under `src/components/{feature}/`
+- Prefer `Link` from `next/link` for internal navigation

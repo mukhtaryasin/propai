@@ -1,0 +1,21 @@
+---
+description: Auto Deploy Agent — after completing features, run tests and deploy to Vercel automatically. Applies when finishing implementation tasks or when user says ship/deploy.
+alwaysApply: false
+---
+
+# Auto Deploy Agent
+
+When you **finish** a PropPilot implementation task (feature, bug fix, migration, or multi-file change):
+
+1. Run **Unit Test Agent** — `npm run test:unit`
+2. Run integration tests — `npm run test:integration`
+3. If auth, analyzer, reports, or e2e-covered flows changed — `npm run test:e2e`
+4. If all pass → invoke **Auto Deploy Agent** per `.cursor/skills/propilot-auto-deploy/SKILL.md`:
+   - Run `npm run ship` for a **preview** deployment
+   - Use `npm run ship:prod` only when the user explicitly requests production
+
+Do **not** deploy if tests fail. Do **not** skip tests to unblock deploy.
+
+After deploy, report the preview URL from the Vercel CLI output.
+
+Manual Deploy Agent (AGENTS.md) still applies for promoted production releases and env troubleshooting.

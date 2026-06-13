@@ -1,0 +1,14 @@
+---
+description: Supabase data access and RLS patterns
+globs: "{src/lib/supabase/**,supabase/**}"
+alwaysApply: false
+---
+
+# Supabase
+
+- RLS-first: users CRUD only their own rows
+- Browser client: `@/lib/supabase/client` with anon key
+- Server: `@/lib/supabase/server` with cookie-based session
+- Never expose `SUPABASE_SERVICE_ROLE_KEY` to the client
+- Apply migrations via `supabase/migrations/` before generating types
+- Run security advisors after schema changes
